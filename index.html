@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>スッキリしよう！</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  background: black;
+  color: white;
+  font-family: sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+/* ページ切り替え用 */
+.page {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  margin-top: 30px;
+}
+
+.page.active {
+  display: block;
+  opacity: 1;
+}
+
+/* ボタンスタイル */
+button, a.page-link {
+  padding: 15px 30px;
+  margin: 10px;
+  font-size: 18px;
+  background-color: #008080;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:hover, a.page-link:hover {
+  background-color: #00b0b0;
+}
+
+/* ページ内容スタイル */
+.title {
+  font-size: 38px;
+  color: #00ffff;
+  margin-bottom: 20px;
+}
+
+.text {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* リストボタン風 */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin-bottom: 30px;
+}
+
+a.page-link {
+  background-color: #000000;
+  width: 200px;
+  margin: 0 auto;
+  font-weight: bold;
+}
+
+a.page-link:hover {
+  background-color: #222222;
+}
+
+/* フェードアニメーション用（オプション） */
+</style>
+</head>
+<body>
+
+<h1>スッキリしよう！</h1>
+
+<!-- ページ1 -->
+<div id="page1" class="page active">
+  <div class="title">スッキリしよう！</div>
+  <div class="text">
+   スッキリしたい方は下のボタンを押してください。
+  </div>
+  <ul>
+    <li><a href="javascript:void(0)" class="page-link" onclick="showPage('page2')">スッキリする</a></li>
+  </ul>
+</div>
+
+<!-- ページ2 -->
+<div id="page2" class="page">
+  <div class="title">スッキリしました！</div>
+  <div class="text">
+    まだスッキリし足りない人は下のボタンを押してください。
+  </div>
+  <button onclick="showPage('page1')">もっとスッキリしたい！</button>
+</div>
+
+<script>
+// ページ切り替え関数（フェード付き）
+function showPage(pageId) {
+  const pages = document.querySelectorAll('.page');
+
+  pages.forEach(page => {
+    if (page.classList.contains('active')) {
+      // フェードアウト
+      page.style.opacity = 0;
+      setTimeout(() => page.classList.remove('active'), 300); // CSS transition時間と同じ
+    }
+  });
+
+  // フェードイン（少し遅らせて表示）
+  setTimeout(() => {
+    const newPage = document.getElementById(pageId);
+    newPage.classList.add('active');
+    newPage.style.opacity = 1;
+  }, 300);
+}
+</script>
+
+</body>
+</html>
